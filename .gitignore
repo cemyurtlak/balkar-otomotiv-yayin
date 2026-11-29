@@ -7,6 +7,7 @@ veri/siparisler/
 veri/veritabani/
 yonetim/guncelle_anahtar.php
 yonetim/yz_anahtar.php
+veri/indexnow-son.txt
 *.tmp
 veri/katalog.json
 veri/katalog/

@@ -78,6 +78,8 @@ try {
     if (function_exists('opcache_reset')) { @opcache_reset(); }
     echo "\n$yazilan dosya güncellendi, $ayni dosya zaten aynıydı, $atlanan dosya atlandı (veri/ ve gizli dosyalar).\n";
     echo $veri_araclar ? "Araç listesi de güncellendi (eski hali veri/yedek/ içinde).\n" : "Araç listesi ve kayıtlar (veri/) değiştirilmedi.\n";
+    // Aşama 71: site haritası değiştiyse adresleri Bing'e (IndexNow) bildir
+    try { require_once __DIR__ . '/indexnow.php'; echo indexnow_bildir() . "\n"; } catch (Throwable $e) { echo "IndexNow atlandı: " . $e->getMessage() . "\n"; }
     echo "BİTTİ ✓\n";
 } catch (Throwable $e) {
     http_response_code(500);

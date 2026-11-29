@@ -17,6 +17,8 @@ require __DIR__ . '/_yapayzeka.php';
 $s = eklenti_saglik();
 $v = veri_oku();
 $bek = count(array_filter($v['araclar'], fn($a) => ($a['yz_durum'] ?? '') === 'bekliyor' && ($a['durum'] ?? 'satista') !== 'satildi'));
+// Aşama 71: her sabahki kontrolde yeni eklenen / satılan araçlar arama motorlarına (IndexNow) bildirilir; hata kontrolü bozmaz
+try { require_once dirname(__DIR__) . '/indexnow.php'; $in = indexnow_bildir(); if (!str_contains($in, 'gerekmedi')) { $s['notlar'][] = $in; } } catch (Throwable $e) { }
 if ($bek >= 5) { $s['notlar'][] = "$bek aracın yapay zekâ açıklaması bekliyor (panel → Yapay zekâ → Bekleyenleri şimdi yaz)."; }
 header('Content-Type: application/json; charset=utf-8');
 echo json_encode($s, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
