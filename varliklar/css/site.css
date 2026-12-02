@@ -420,7 +420,7 @@ output { color: var(--altin-acik); font-weight: 600; }
 
 /* ---------- alt bilgi */
 .alt { border-top: 1px solid var(--cizgi); background: #100e0c; padding-top: 56px; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-@media (min-width: 900px) { .alt { padding-bottom: 24px; } }
+@media (min-width: 900px) { .alt { padding-bottom: 112px; } } /* Aşama 73: sağ alttaki sabit düğmeler (mağazalar, WhatsApp) alt şeridi örtmesin */
 .alt-ic { display: grid; gap: 36px; }
 @media (min-width: 900px) { .alt-ic { grid-template-columns: 1.3fr 1fr 1.2fr; } }
 .alt-marka img { width: 96px; height: 96px; margin-bottom: 16px; }
